@@ -1,0 +1,78 @@
+[
+  {
+    "name": "Sign in and load a new virtual portfolio",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "authentication restoration",
+      "protected portfolio access",
+      "virtual starting balance",
+      "dashboard overview"
+    ],
+    "description": "Verifies a signed-in learner opens a private practice account with the documented virtual starting balance.",
+    "steps": [
+      "Sign in using the app sign-in screen",
+      "Wait for the overview to load"
+    ],
+    "expected": "The dashboard shows a total practice equity and available cash of $100,000.00, with zero holdings and no real-money funding controls."
+  },
+  {
+    "name": "Complete a simulated buy and retain the holding",
+    "viewport": "desktop",
+    "covers": [
+      "market browsing",
+      "asset class filtering",
+      "simulated buy order",
+      "atomic portfolio update",
+      "order history",
+      "database persistence"
+    ],
+    "description": "Verifies a practice buy order updates virtual cash, holdings and activity and remains visible after reload.",
+    "steps": [
+      "Open Markets and select AAPL",
+      "Place a simulated buy order for 2 units",
+      "Open Portfolio and verify the AAPL holding",
+      "Open Activity and verify the buy order",
+      "Refresh the app"
+    ],
+    "expected": "The portfolio shows 2 AAPL units, virtual cash is reduced by the simulated order total, and the completed order remains in Activity after refresh."
+  },
+  {
+    "name": "Reject invalid and unaffordable orders",
+    "viewport": "mobile",
+    "covers": [
+      "quantity validation",
+      "insufficient virtual cash guardrail",
+      "sell quantity validation",
+      "mobile order workflow"
+    ],
+    "description": "Verifies invalid order quantities and orders exceeding available virtual cash are rejected without changing the portfolio.",
+    "steps": [
+      "Open Markets on a mobile viewport",
+      "Enter a zero or negative quantity and attempt a simulated buy",
+      "Enter a very large quantity that exceeds available virtual cash and attempt the buy",
+      "Open Portfolio"
+    ],
+    "expected": "The app displays a clear validation message for each rejected order and the virtual cash and holdings remain unchanged."
+  },
+  {
+    "name": "Sell only assets already held",
+    "viewport": "desktop",
+    "covers": [
+      "simulated sell order",
+      "position quantity guardrail",
+      "cash credit",
+      "holding removal"
+    ],
+    "description": "Verifies a learner cannot sell more units than held and that a valid sell updates cash and holdings.",
+    "steps": [
+      "Open Markets and select an asset with no existing holding",
+      "Attempt to sell 1 unit",
+      "Verify the order is rejected",
+      "Buy 2 units of AAPL",
+      "Sell 1 AAPL unit",
+      "Open Portfolio"
+    ],
+    "expected": "The unheld-asset sell is rejected; the valid sale credits virtual cash and leaves exactly 1 AAPL unit in the portfolio."
+  }
+]
